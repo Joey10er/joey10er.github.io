@@ -5,7 +5,7 @@ if (typeof projects !== "undefined" && projects.length > 0) {
 
   for (const project of projects) {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "card project";
 
     const name = document.createElement("h3");
     name.textContent = project.name;
@@ -13,7 +13,16 @@ if (typeof projects !== "undefined" && projects.length > 0) {
     const description = document.createElement("p");
     description.textContent = project.description;
 
-    card.append(name, description);
+    const details = document.createElement("div");
+    details.append(description);
+
+    if (project.more) {
+      const more = document.createElement("p");
+      more.textContent = project.more;
+      details.append(more);
+    }
+
+    card.append(name, details);
 
     if (project.link) {
       const link = document.createElement("a");
@@ -22,7 +31,14 @@ if (typeof projects !== "undefined" && projects.length > 0) {
       link.target = "_blank";
       link.rel = "noopener";
       link.textContent = "Open " + project.name;
-      card.append(link);
+      details.append(link);
+
+      if (project.linkNote) {
+        const note = document.createElement("span");
+        note.className = "link-note";
+        note.textContent = project.linkNote;
+        details.append(note);
+      }
     }
 
     cards.append(card);
